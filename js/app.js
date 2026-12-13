@@ -1,4 +1,4 @@
-import { PRESET_LINKS, getState, setState, subscribe } from './core/state.js';
+import { getState, setState, subscribe } from './core/state.js';
 import { normalizeUrl } from './core/metaParser.js';
 import { fetchLinkMetadata } from './services/metadataFetcher.js';
 import { PLATFORMS } from './renderers/index.js';
@@ -14,7 +14,6 @@ const clearUrlBtn = document.getElementById('clear-url-btn');
 const submitBtn = document.getElementById('submit-btn');
 const shareBtn = document.getElementById('share-link-btn');
 const statusBar = document.getElementById('status-bar');
-const presetsWrap = document.getElementById('preset-pills');
 const filterWrap = document.getElementById('category-filters');
 const gridEl = document.getElementById('preview-grid');
 const inspectorBtn = document.getElementById('toggle-inspector-btn');
@@ -56,7 +55,7 @@ async function handleFetch(rawUrl) {
       meta,
       status: 'ready',
       sourceProvider: provider,
-      statusMessage: `Loaded via ${provider} · ${meta.domain}`,
+      statusMessage: '',
     });
     if (getState().inspectorOpen) {
       renderMetaEditor(inspectorDrawer, closeInspector);
@@ -72,35 +71,6 @@ async function handleFetch(rawUrl) {
 
 function closeInspector() {
   setState({ inspectorOpen: false });
-}
-
-function renderPresets() {
-  presetsWrap.innerHTML = '';
-  PRESET_LINKS.forEach((preset) => {
-    const btn = el(
-      'button',
-      {
-        type: 'button',
-        className: 'pill-btn',
-        onClick: () => {
-          urlInput.value = preset.meta.url;
-          syncClearButton();
-          setState({
-            inputUrl: preset.meta.url,
-            meta: preset.meta,
-            status: 'ready',
-            sourceProvider: 'Sample preset',
-            statusMessage: `Loaded ${preset.label} sample preview.`,
-          });
-          if (getState().inspectorOpen) {
-            renderMetaEditor(inspectorDrawer, closeInspector);
-          }
-        },
-      },
-      preset.label
-    );
-    presetsWrap.appendChild(btn);
-  });
 }
 
 function renderFilters(activeCategory) {
@@ -132,8 +102,10 @@ function renderApp(state) {
   submitBtn.disabled = state.status === 'loading';
   submitBtn.textContent = state.status === 'loading' ? 'Fetching…' : 'Preview';
 
+  const showStatus = (state.status === 'loading' || state.status === 'error') && Boolean(state.statusMessage);
+  statusBar.hidden = !showStatus;
   statusBar.className = `status-bar status-${state.status}`;
-  statusBar.textContent = state.statusMessage;
+  statusBar.textContent = showStatus ? state.statusMessage : '';
 
   inspectorBtn.setAttribute('aria-expanded', state.inspectorOpen ? 'true' : 'false');
   inspectorBtn.classList.toggle('is-active', state.inspectorOpen);
@@ -165,15 +137,14 @@ clearUrlBtn.addEventListener('click', () => {
 });
 
 shareBtn.addEventListener('click', async () => {
-  const shareUrl = new URL(window.location.href);
-  shareUrl.searchParams.set('url', getState().meta.url);
+  const projectUrl = `${window.location.origin}${window.location.pathname}`;
   try {
-    await navigator.clipboard.writeText(shareUrl.href);
+    await navigator.clipboard.writeText(projectUrl);
     shareBtn.textContent = 'Copied';
-    setTimeout(() => (shareBtn.textContent = 'Share Link'), 1500);
+    setTimeout(() => (shareBtn.textContent = 'Share this project'), 1500);
   } catch {
     shareBtn.textContent = 'Copy failed';
-    setTimeout(() => (shareBtn.textContent = 'Share Link'), 1500);
+    setTimeout(() => (shareBtn.textContent = 'Share this project'), 1500);
   }
 });
 
@@ -204,11 +175,10 @@ inspectorBtn.addEventListener('click', () => {
   }
 });
 
-// Support ?url=... query param for shareable GitHub Pages links
+// Support ?url=... query param for shareable links
 const params = new URLSearchParams(window.location.search);
 const queryUrl = params.get('url');
 
-renderPresets();
 subscribe(renderApp);
 
 if (queryUrl) {

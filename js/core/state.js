@@ -1,58 +1,30 @@
 import { createMetadata } from './metaParser.js';
 
-export const PRESET_LINKS = [
-  {
-    label: 'GitHub',
-    meta: createMetadata({
-      url: 'https://github.com/features/copilot',
-      siteName: 'GitHub',
-      title: 'GitHub Copilot · Your AI pair programmer',
-      description:
-        'GitHub Copilot works alongside you directly in your editor, suggesting whole lines or entire functions for dozens of languages.',
-      image: 'https://github.githubassets.com/images/modules/site/social-cards/copilot-ga.png',
-      themeColor: '#1f2328',
-      twitterCard: 'summary_large_image',
-    }),
-  },
-  {
-    label: 'Stripe',
-    meta: createMetadata({
-      url: 'https://stripe.com/payments',
-      siteName: 'Stripe',
-      title: 'Stripe Payments | Payment Processing Platform for the Internet',
-      description:
-        'Accept payments online, in person, and around the world with a payments solution built for any business—from scaling startups to global enterprises.',
-      image: 'https://images.ctfassets.net/fzn2n1nzq965/3AGidihOJl4nH9D1vDjM84/9540155d584be52fc54c443b6efa4ae6/homepage.png',
-      themeColor: '#635bff',
-      twitterCard: 'summary_large_image',
-    }),
-  },
-  {
-    label: 'MDN Docs',
-    meta: createMetadata({
-      url: 'https://developer.mozilla.org/en-US/docs/Web/HTML/Element/meta',
-      siteName: 'MDN Web Docs',
-      title: '<meta>: The metadata element - HTML: HyperText Markup Language | MDN',
-      description:
-        'The <meta> HTML element represents metadata that cannot be represented by other HTML meta-related elements, like <base>, <link>, <script>, <style> or <title>.',
-      image: 'https://developer.mozilla.org/mdn-social-share.cd6c4a5a.png',
-      themeColor: '#83d0f2',
-      twitterCard: 'summary_large_image',
-    }),
-  },
-];
+export const REPO_URL = 'https://github.com/ejrad/EmbedPreview';
+export const SITE_URL = 'https://ejrad.github.io/EmbedPreview/';
+
+export const DEFAULT_META = createMetadata({
+  url: SITE_URL,
+  siteName: 'EmbedPreview',
+  title: 'EmbedPreview — Link Card & OpenGraph Previewer',
+  description:
+    'Preview how any link looks across Discord, Slack, X, iMessage, WhatsApp, Instagram, LinkedIn, Facebook, Google Search, and Browser Tabs.',
+  favicon:
+    "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239CB080' stroke-width='2'%3E%3Cpath d='M12 3l9 9-9 9-9-9 9-9z'/%3E%3C/svg%3E",
+  themeColor: '#9CB080',
+  twitterCard: 'summary',
+});
 
 const listeners = new Set();
 
 const state = {
-  inputUrl: PRESET_LINKS[0].meta.url,
-  meta: PRESET_LINKS[0].meta,
+  inputUrl: DEFAULT_META.url,
+  meta: DEFAULT_META,
   status: 'ready', // 'ready' | 'loading' | 'error'
-  statusMessage: 'Showing sample preview. Paste any URL above to fetch live tags.',
-  sourceProvider: 'Sample preset',
+  statusMessage: '',
+  sourceProvider: 'Default site',
   activeCategory: 'all', // 'all' | 'messaging' | 'social' | 'search'
   inspectorOpen: false,
-  darkCards: false,
 };
 
 export function getState() {
