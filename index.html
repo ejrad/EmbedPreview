@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EmbedPreview — Link Card &amp; OpenGraph Previewer</title>
+  <meta name="description" content="Preview how any link looks across Discord, Slack, X, iMessage, WhatsApp, Instagram, LinkedIn, Facebook, Google Search, and Browser Tabs." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239CB080' stroke-width='2'%3E%3Cpath d='M12 3l9 9-9 9-9-9 9-9z'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles/tokens.css" />
+  <link rel="stylesheet" href="styles/app.css" />
+  <link rel="stylesheet" href="styles/platforms.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand-row">
+          <div class="brand">
+            <span class="brand-mark" aria-hidden="true">◇</span>
+            <h1 class="brand-name">EmbedPreview</h1>
+          </div>
+          <div class="topbar-actions">
+            <button
+              id="toggle-inspector-btn"
+              type="button"
+              class="btn-secondary"
+              aria-expanded="false"
+              aria-controls="inspector-drawer"
+            >
+              Inspect &amp; Edit Tags
+            </button>
+          </div>
+        </div>
+
+        <form id="url-form" class="url-form" novalidate>
+          <label for="url-input" class="sr-only">Website URL to preview</label>
+          <div class="url-input-wrap">
+            <input
+              id="url-input"
+              type="url"
+              class="url-input"
+              placeholder="https://example.com/article"
+              autocomplete="url"
+              spellcheck="false"
+              required
+            />
+            <button id="submit-btn" type="submit" class="btn-primary">Preview</button>
+          </div>
+        </form>
+
+        <div class="toolbar-meta">
+          <div class="presets-row">
+            <span class="presets-label">Samples:</span>
+            <div id="preset-pills" class="preset-pills"></div>
+          </div>
+          <div id="status-bar" class="status-bar status-ready" role="status" aria-live="polite"></div>
+        </div>
+
+        <nav id="category-filters" class="filter-tabs" aria-label="Platform categories"></nav>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <div class="workspace-main">
+        <section id="preview-grid" class="preview-grid" aria-label="Platform embed previews"></section>
+      </div>
+      <aside id="inspector-drawer" class="inspector-drawer" hidden aria-label="Metadata editor"></aside>
+    </main>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

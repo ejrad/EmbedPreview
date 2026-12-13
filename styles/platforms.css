@@ -1,0 +1,714 @@
+/* Authentic per-platform embed styles */
+
+/* Discord */
+.preview-stage.platform-discord {
+  background: #313338;
+}
+
+.mock-discord {
+  width: 100%;
+  font-family: "gg sans", "Noto Sans", system-ui, sans-serif;
+}
+
+.mock-discord-url {
+  color: #00a8fc;
+  font-size: 13px;
+  margin-bottom: 6px;
+  word-break: break-all;
+}
+
+.mock-discord-embed {
+  background: #2b2d31;
+  border-left: 4px solid #5865f2;
+  border-radius: 4px;
+  padding: 12px 14px;
+  max-width: 432px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.mock-discord-site {
+  color: #b5bac1;
+  font-size: 12px;
+}
+
+.mock-discord-title {
+  color: #00a8fc;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  line-height: 1.3;
+}
+
+.mock-discord-title:hover {
+  text-decoration: underline;
+}
+
+.mock-discord-desc {
+  color: #dbdee1;
+  font-size: 13px;
+  line-height: 1.38;
+}
+
+.mock-discord-img {
+  margin-top: 6px;
+  width: 100%;
+  max-height: 220px;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+/* Slack */
+.preview-stage.platform-slack {
+  background: #ffffff;
+}
+
+.mock-slack {
+  width: 100%;
+  font-family: Lato, system-ui, sans-serif;
+}
+
+.mock-slack-url {
+  color: #1264a3;
+  font-size: 13px;
+  margin-bottom: 6px;
+  word-break: break-all;
+}
+
+.mock-slack-card {
+  display: flex;
+  gap: 12px;
+}
+
+.mock-slack-bar {
+  width: 4px;
+  border-radius: 8px;
+  background: #dddddd;
+  flex-shrink: 0;
+}
+
+.mock-slack-body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.mock-slack-site-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.mock-slack-favicon {
+  width: 16px;
+  height: 16px;
+  border-radius: 2px;
+  object-fit: cover;
+}
+
+.mock-slack-site {
+  font-size: 13px;
+  font-weight: 700;
+  color: #1d1c1d;
+}
+
+.mock-slack-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: #1264a3;
+  text-decoration: none;
+}
+
+.mock-slack-title:hover {
+  text-decoration: underline;
+}
+
+.mock-slack-desc {
+  font-size: 13.5px;
+  color: #1d1c1d;
+  line-height: 1.4;
+}
+
+.mock-slack-img {
+  margin-top: 6px;
+  max-width: 320px;
+  width: 100%;
+  max-height: 190px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid #e8e8e8;
+}
+
+/* X (Twitter) */
+.preview-stage.platform-twitter {
+  background: #ffffff;
+}
+
+.mock-x-large {
+  width: 100%;
+}
+
+.mock-x-media {
+  position: relative;
+  border: 1px solid #cfd9de;
+  border-radius: 16px;
+  overflow: hidden;
+  aspect-ratio: 1.91 / 1;
+  background: #eff3f4;
+}
+
+.mock-x-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.mock-x-badge {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  background: rgba(15, 20, 25, 0.78);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 500;
+  padding: 2px 7px;
+  border-radius: 4px;
+}
+
+.mock-x-caption {
+  margin-top: 4px;
+  font-size: 12px;
+  color: #536471;
+}
+
+.mock-x-summary {
+  width: 100%;
+  display: flex;
+  border: 1px solid #cfd9de;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+.mock-x-summary-thumb {
+  width: 112px;
+  height: 112px;
+  flex-shrink: 0;
+  background: #eff3f4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-right: 1px solid #cfd9de;
+}
+
+.mock-x-summary-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.mock-x-summary-fallback {
+  font-size: 28px;
+  font-weight: 700;
+  color: #536471;
+}
+
+.mock-x-summary-body {
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3px;
+  min-width: 0;
+}
+
+.mock-x-domain {
+  font-size: 12px;
+  color: #536471;
+}
+
+.mock-x-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: #0f1419;
+  line-height: 1.3;
+}
+
+.mock-x-desc {
+  font-size: 13px;
+  color: #536471;
+  line-height: 1.35;
+}
+
+/* iMessage */
+.preview-stage.platform-imessage {
+  background: #ffffff;
+}
+
+.mock-imessage {
+  width: 100%;
+  max-width: 280px;
+  margin-left: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+
+.mock-imessage-card {
+  width: 100%;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #e9e9eb;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.mock-imessage-media {
+  width: 100%;
+  aspect-ratio: 1.91 / 1;
+  background: #d8d8dc;
+}
+
+.mock-imessage-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.mock-imessage-footer {
+  padding: 10px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.mock-imessage-text {
+  min-width: 0;
+}
+
+.mock-imessage-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: #000000;
+  line-height: 1.3;
+}
+
+.mock-imessage-domain {
+  font-size: 11.5px;
+  color: #6e6e73;
+  margin-top: 2px;
+}
+
+.mock-imessage-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.mock-imessage-delivered {
+  font-size: 11px;
+  color: #8e8e93;
+  padding-right: 4px;
+}
+
+/* WhatsApp */
+.preview-stage.platform-whatsapp {
+  background: #efeae2;
+}
+
+.mock-wa {
+  width: 100%;
+  max-width: 310px;
+  margin-left: auto;
+}
+
+.mock-wa-bubble {
+  background: #d9fdd3;
+  border-radius: 10px 0 10px 10px;
+  padding: 6px;
+  box-shadow: 0 1px 1px rgba(11, 20, 26, 0.12);
+}
+
+.mock-wa-preview {
+  background: #cfeec9;
+  border-radius: 7px;
+  overflow: hidden;
+}
+
+.mock-wa-media {
+  width: 100%;
+  max-height: 145px;
+  overflow: hidden;
+}
+
+.mock-wa-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.mock-wa-meta {
+  padding: 8px 10px;
+}
+
+.mock-wa-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: #111b21;
+  line-height: 1.3;
+}
+
+.mock-wa-desc {
+  font-size: 12px;
+  color: #54656f;
+  margin-top: 2px;
+  line-height: 1.3;
+}
+
+.mock-wa-domain {
+  font-size: 11.5px;
+  color: #667781;
+  margin-top: 3px;
+}
+
+.mock-wa-link-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 8px;
+  padding: 6px 4px 2px;
+}
+
+.mock-wa-url {
+  font-size: 12.5px;
+  color: #027eb5;
+  text-decoration: underline;
+  word-break: break-all;
+}
+
+.mock-wa-time {
+  font-size: 11px;
+  color: #667781;
+  white-space: nowrap;
+}
+
+/* Instagram DM */
+.preview-stage.platform-instagram {
+  background: #ffffff;
+}
+
+.mock-ig {
+  width: 100%;
+  max-width: 260px;
+  margin-left: auto;
+}
+
+.mock-ig-bubble {
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid #dbdbdb;
+  background: #efefef;
+}
+
+.mock-ig-media {
+  width: 100%;
+  aspect-ratio: 1.91 / 1;
+  background: #e2e2e2;
+}
+
+.mock-ig-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.mock-ig-body {
+  padding: 10px 12px;
+  background: #ffffff;
+}
+
+.mock-ig-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: #262626;
+  line-height: 1.3;
+}
+
+.mock-ig-domain {
+  font-size: 11.5px;
+  color: #8e8e8e;
+  margin-top: 2px;
+}
+
+/* LinkedIn */
+.preview-stage.platform-linkedin {
+  background: #f4f2ee;
+}
+
+.mock-li {
+  width: 100%;
+  background: #ffffff;
+  border: 1px solid #e0dfdc;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.mock-li-media {
+  width: 100%;
+  aspect-ratio: 1.91 / 1;
+  background: #eef3f8;
+}
+
+.mock-li-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.mock-li-footer {
+  padding: 10px 12px;
+  background: #eef3f8;
+}
+
+.mock-li-title {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: rgba(0, 0, 0, 0.9);
+  line-height: 1.35;
+}
+
+.mock-li-domain {
+  font-size: 12px;
+  color: rgba(0, 0, 0, 0.6);
+  margin-top: 3px;
+}
+
+/* Facebook */
+.preview-stage.platform-facebook {
+  background: #f0f2f5;
+}
+
+.mock-fb {
+  width: 100%;
+  border: 1px solid #dadde1;
+  background: #f0f2f5;
+}
+
+.mock-fb-media {
+  width: 100%;
+  aspect-ratio: 1.91 / 1;
+  background: #e4e6eb;
+}
+
+.mock-fb-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.mock-fb-footer {
+  padding: 10px 12px;
+  background: #f2f3f5;
+  border-top: 1px solid #dddfe2;
+}
+
+.mock-fb-domain {
+  font-size: 11.5px;
+  color: #65676b;
+  letter-spacing: 0.02em;
+}
+
+.mock-fb-title {
+  font-size: 14.5px;
+  font-weight: 600;
+  color: #050505;
+  margin-top: 3px;
+  line-height: 1.3;
+}
+
+.mock-fb-desc {
+  font-size: 12.5px;
+  color: #65676b;
+  margin-top: 3px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Google Search */
+.preview-stage.platform-google {
+  background: #ffffff;
+}
+
+.mock-google {
+  width: 100%;
+  font-family: Arial, sans-serif;
+}
+
+.mock-google-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.mock-google-icon-wrap {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #f1f3f4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.mock-google-icon {
+  width: 16px;
+  height: 16px;
+  object-fit: cover;
+}
+
+.mock-google-site-info {
+  min-width: 0;
+}
+
+.mock-google-site {
+  font-size: 13.5px;
+  color: #202124;
+  line-height: 1.25;
+}
+
+.mock-google-crumb {
+  font-size: 12px;
+  color: #4d5156;
+  line-height: 1.25;
+}
+
+.mock-google-title {
+  display: block;
+  font-size: 18px;
+  color: #1a0dab;
+  text-decoration: none;
+  line-height: 1.3;
+  margin-bottom: 4px;
+}
+
+.mock-google-title:hover {
+  text-decoration: underline;
+}
+
+.mock-google-desc {
+  font-size: 13px;
+  color: #4d5156;
+  line-height: 1.48;
+}
+
+/* Browser Tab */
+.preview-stage.platform-browser {
+  background: #dfe1e5;
+}
+
+.mock-browser {
+  width: 100%;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid #c6c8cc;
+  background: #ffffff;
+}
+
+.mock-browser-strip {
+  background: #dee1e6;
+  padding: 8px 10px 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.mock-browser-dots {
+  display: flex;
+  gap: 6px;
+  padding-bottom: 8px;
+}
+
+.mock-browser-dots span {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.dot-red { background: #ff5f56; }
+.dot-yellow { background: #ffbd2e; }
+.dot-green { background: #27c93f; }
+
+.mock-browser-tab {
+  background: #ffffff;
+  border-radius: 8px 8px 0 0;
+  padding: 7px 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 230px;
+  min-width: 140px;
+}
+
+.mock-browser-favicon {
+  width: 15px;
+  height: 15px;
+  border-radius: 2px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.mock-browser-tab-title {
+  font-size: 12px;
+  color: #202124;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex: 1;
+}
+
+.mock-browser-close {
+  font-size: 14px;
+  color: #5f6368;
+  line-height: 1;
+}
+
+.mock-browser-omnibox {
+  padding: 8px 12px;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-top: 1px solid #f1f3f4;
+}
+
+.mock-browser-lock {
+  font-size: 12px;
+}
+
+.mock-browser-url {
+  font-size: 12.5px;
+  color: #3c4043;
+  background: #f1f3f4;
+  padding: 4px 10px;
+  border-radius: 999px;
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
