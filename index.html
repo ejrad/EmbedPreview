@@ -24,6 +24,14 @@
           </div>
           <div class="topbar-actions">
             <button
+              id="share-link-btn"
+              type="button"
+              class="btn-secondary"
+              title="Copy shareable preview link"
+            >
+              Share Link
+            </button>
+            <button
               id="toggle-inspector-btn"
               type="button"
               class="btn-secondary"
@@ -38,15 +46,26 @@
         <form id="url-form" class="url-form" novalidate>
           <label for="url-input" class="sr-only">Website URL to preview</label>
           <div class="url-input-wrap">
-            <input
-              id="url-input"
-              type="url"
-              class="url-input"
-              placeholder="https://example.com/article"
-              autocomplete="url"
-              spellcheck="false"
-              required
-            />
+            <div class="url-field-inner">
+              <input
+                id="url-input"
+                type="url"
+                class="url-input"
+                placeholder="https://example.com/article"
+                autocomplete="url"
+                spellcheck="false"
+                required
+              />
+              <button
+                id="clear-url-btn"
+                type="button"
+                class="url-clear-btn"
+                aria-label="Clear URL"
+                hidden
+              >
+                ✕
+              </button>
+            </div>
             <button id="submit-btn" type="submit" class="btn-primary">Preview</button>
           </div>
         </form>

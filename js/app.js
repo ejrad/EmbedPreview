@@ -10,7 +10,9 @@ let activeController = null;
 
 const urlForm = document.getElementById('url-form');
 const urlInput = document.getElementById('url-input');
+const clearUrlBtn = document.getElementById('clear-url-btn');
 const submitBtn = document.getElementById('submit-btn');
+const shareBtn = document.getElementById('share-link-btn');
 const statusBar = document.getElementById('status-bar');
 const presetsWrap = document.getElementById('preset-pills');
 const filterWrap = document.getElementById('category-filters');
@@ -46,6 +48,10 @@ async function handleFetch(rawUrl) {
 
   try {
     const { meta, provider } = await fetchLinkMetadata(normalized, activeController.signal);
+    const nextUrl = new URL(window.location.href);
+    nextUrl.searchParams.set('url', normalized);
+    window.history.replaceState({}, '', nextUrl);
+
     setState({
       meta,
       status: 'ready',
@@ -78,6 +84,7 @@ function renderPresets() {
         className: 'pill-btn',
         onClick: () => {
           urlInput.value = preset.meta.url;
+          syncClearButton();
           setState({
             inputUrl: preset.meta.url,
             meta: preset.meta,
@@ -145,6 +152,45 @@ function renderApp(state) {
   });
 }
 
+function syncClearButton() {
+  clearUrlBtn.hidden = !urlInput.value;
+}
+
+urlInput.addEventListener('input', syncClearButton);
+
+clearUrlBtn.addEventListener('click', () => {
+  urlInput.value = '';
+  syncClearButton();
+  urlInput.focus();
+});
+
+shareBtn.addEventListener('click', async () => {
+  const shareUrl = new URL(window.location.href);
+  shareUrl.searchParams.set('url', getState().meta.url);
+  try {
+    await navigator.clipboard.writeText(shareUrl.href);
+    shareBtn.textContent = 'Copied';
+    setTimeout(() => (shareBtn.textContent = 'Share Link'), 1500);
+  } catch {
+    shareBtn.textContent = 'Copy failed';
+    setTimeout(() => (shareBtn.textContent = 'Share Link'), 1500);
+  }
+});
+
+document.addEventListener('keydown', (e) => {
+  if (
+    e.key === '/' &&
+    !e.metaKey &&
+    !e.ctrlKey &&
+    !e.altKey &&
+    !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)
+  ) {
+    e.preventDefault();
+    urlInput.focus();
+    urlInput.select();
+  }
+});
+
 urlForm.addEventListener('submit', (e) => {
   e.preventDefault();
   handleFetch(urlInput.value);
@@ -167,9 +213,11 @@ subscribe(renderApp);
 
 if (queryUrl) {
   urlInput.value = queryUrl;
+  syncClearButton();
   renderApp(getState());
   handleFetch(queryUrl);
 } else {
   urlInput.value = getState().inputUrl;
+  syncClearButton();
   renderApp(getState());
 }

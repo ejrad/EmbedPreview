@@ -92,6 +92,41 @@ export function renderMetaEditor(container, onClose) {
     'Copy <meta> HTML'
   );
 
+  const imageDimEl = el('span', { className: 'health-value' }, meta.image ? 'Checking…' : 'Missing');
+  if (meta.image) {
+    const probe = new Image();
+    probe.referrerPolicy = 'no-referrer';
+    probe.onload = () => {
+      imageDimEl.textContent = `${probe.naturalWidth}×${probe.naturalHeight}`;
+      imageDimEl.classList.add(probe.naturalWidth >= 1200 ? 'is-ok' : 'is-warn');
+    };
+    probe.onerror = () => {
+      imageDimEl.textContent = 'Blocked / 404';
+      imageDimEl.classList.add('is-warn');
+    };
+    probe.src = meta.image;
+  } else {
+    imageDimEl.classList.add('is-warn');
+  }
+
+  const titleLen = (meta.title || '').length;
+  const descLen = (meta.description || '').length;
+
+  const healthStrip = el('div', { className: 'health-grid' }, [
+    el('div', { className: 'health-item' }, [
+      el('span', { className: 'health-label' }, 'Title'),
+      el('span', { className: `health-value ${titleLen > 0 && titleLen <= 60 ? 'is-ok' : 'is-warn'}` }, `${titleLen} chars`),
+    ]),
+    el('div', { className: 'health-item' }, [
+      el('span', { className: 'health-label' }, 'Desc'),
+      el('span', { className: `health-value ${descLen > 0 && descLen <= 160 ? 'is-ok' : 'is-warn'}` }, `${descLen} chars`),
+    ]),
+    el('div', { className: 'health-item' }, [
+      el('span', { className: 'health-label' }, 'og:image'),
+      imageDimEl,
+    ]),
+  ]);
+
   const panel = el('div', { className: 'inspector-panel' }, [
     el('div', { className: 'inspector-header' }, [
       el('div', {}, [
@@ -109,6 +144,8 @@ export function renderMetaEditor(container, onClose) {
         '✕'
       ),
     ]),
+
+    healthStrip,
 
     el('div', { className: 'inspector-section' }, [
       createField('Title', meta.title, (v) => updateMeta({ title: v }), { placeholder: 'Page title' }),
