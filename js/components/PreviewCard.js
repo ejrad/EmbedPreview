@@ -22,10 +22,7 @@ export function createPreviewCard(platform, meta) {
 
   return el('article', { className: 'preview-card', dataset: { platform: platform.id } }, [
     el('header', { className: 'preview-card-head' }, [
-      el('div', { className: 'preview-card-title-group' }, [
-        el('h2', { className: 'preview-card-name' }, platform.name),
-        el('span', { className: 'preview-card-note' }, platform.note),
-      ]),
+      el('h2', { className: 'preview-card-name' }, platform.name),
       warnings.length
         ? el(
             'div',

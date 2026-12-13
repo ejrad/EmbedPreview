@@ -1,4 +1,4 @@
-import { getState, setState, subscribe } from './core/state.js';
+import { DEFAULT_META, getState, setState, subscribe } from './core/state.js';
 import { normalizeUrl } from './core/metaParser.js';
 import { fetchLinkMetadata } from './services/metadataFetcher.js';
 import { PLATFORMS } from './renderers/index.js';
@@ -18,6 +18,11 @@ const filterWrap = document.getElementById('category-filters');
 const gridEl = document.getElementById('preview-grid');
 const inspectorBtn = document.getElementById('toggle-inspector-btn');
 const inspectorDrawer = document.getElementById('inspector-drawer');
+const themeToggleBtn = document.getElementById('theme-toggle-btn');
+
+const SUN_SVG = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>`;
+const MOON_SVG = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`;
+themeToggleBtn.innerHTML = `<span class="theme-thumb" aria-hidden="true"></span><span class="theme-option is-sun">${SUN_SVG}</span><span class="theme-option is-moon">${MOON_SVG}</span>`;
 
 const CATEGORIES = [
   { id: 'all', label: 'All Sites' },
@@ -111,6 +116,10 @@ function renderApp(state) {
   inspectorBtn.classList.toggle('is-active', state.inspectorOpen);
   inspectorDrawer.hidden = !state.inspectorOpen;
 
+  themeToggleBtn.setAttribute('aria-pressed', state.darkPreviews ? 'true' : 'false');
+  themeToggleBtn.classList.toggle('is-dark', state.darkPreviews);
+  gridEl.classList.toggle('is-dark-previews', state.darkPreviews);
+
   renderFilters(state.activeCategory);
 
   const visiblePlatforms =
@@ -175,17 +184,22 @@ inspectorBtn.addEventListener('click', () => {
   }
 });
 
+themeToggleBtn.addEventListener('click', () => {
+  setState({ darkPreviews: !getState().darkPreviews });
+});
+
 // Support ?url=... query param for shareable links
 const params = new URLSearchParams(window.location.search);
 const queryUrl = params.get('url');
+const normalizedQuery = queryUrl ? normalizeUrl(queryUrl) : '';
 
 subscribe(renderApp);
 
-if (queryUrl) {
-  urlInput.value = queryUrl;
+if (normalizedQuery && normalizedQuery !== DEFAULT_META.url) {
+  urlInput.value = normalizedQuery;
   syncClearButton();
   renderApp(getState());
-  handleFetch(queryUrl);
+  handleFetch(normalizedQuery);
 } else {
   urlInput.value = getState().inputUrl;
   syncClearButton();

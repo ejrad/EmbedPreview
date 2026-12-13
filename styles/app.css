@@ -69,13 +69,13 @@ body {
   padding: 12px 20px 0;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 4px;
 }
 
 .topbar-row {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 8px;
   flex-wrap: wrap;
 }
 
@@ -218,14 +218,17 @@ body {
 }
 
 .btn-secondary {
-  height: 34px;
-  padding: 0 12px;
+  height: 40px;
+  padding: 0 14px;
   border-radius: var(--radius-btn);
   background: var(--surface);
   border-color: var(--border-soft);
   color: var(--ink);
-  font-size: 12.5px;
+  font-size: 13px;
   font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .btn-secondary.is-active {
@@ -263,15 +266,88 @@ body {
   color: var(--accent);
 }
 
+.filter-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
 .filter-tabs {
   display: flex;
   gap: 4px;
+  min-width: 0;
+  flex: 1;
   overflow-x: auto;
   scroll-padding-inline: 16px;
   padding-right: 16px;
   scrollbar-width: none;
   -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 20px), transparent);
   mask-image: linear-gradient(to right, #000 calc(100% - 20px), transparent);
+}
+
+.theme-toggle-btn {
+  position: relative;
+  flex-shrink: 0;
+  width: 64px;
+  height: 32px;
+  padding: 3px;
+  margin: 4px 0 8px 0;
+  border-radius: var(--radius-btn);
+  border: 1px solid var(--border-soft);
+  background: var(--bg);
+  display: inline-grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  cursor: pointer;
+  transition: border-color 160ms var(--ease-out);
+}
+
+.theme-thumb {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 28px;
+  height: 24px;
+  border-radius: var(--radius-chip);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  transform: translateX(0);
+  transition: transform 200ms var(--ease-out);
+}
+
+.theme-toggle-btn.is-dark .theme-thumb {
+  transform: translateX(28px);
+}
+
+.theme-option {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink-soft);
+  opacity: 0.45;
+  transition: color 160ms var(--ease-out), opacity 160ms var(--ease-out);
+}
+
+.theme-toggle-btn:not(.is-dark) .theme-option.is-sun,
+.theme-toggle-btn.is-dark .theme-option.is-moon {
+  color: var(--accent);
+  opacity: 1;
+}
+
+.theme-toggle-btn:active .theme-thumb {
+  transform: scale(0.95);
+}
+
+.theme-toggle-btn.is-dark:active .theme-thumb {
+  transform: translateX(28px) scale(0.95);
+}
+
+.theme-toggle-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 .filter-tabs::-webkit-scrollbar {
@@ -350,16 +426,9 @@ body {
   padding: 12px 14px;
   border-bottom: 1px solid var(--border-soft);
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
   gap: 8px;
-}
-
-.preview-card-title-group {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  min-width: 0;
 }
 
 .preview-card-name {
@@ -367,11 +436,6 @@ body {
   font-size: 13.5px;
   font-weight: 600;
   color: var(--ink);
-}
-
-.preview-card-note {
-  font-size: 11.5px;
-  color: var(--ink-soft);
 }
 
 .preview-card-warnings {
@@ -599,29 +663,22 @@ body {
   z-index: 30;
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  height: 32px;
-  padding: 0 12px;
+  justify-content: center;
+  height: 38px;
+  padding: 0 16px;
   border-radius: 999px;
   background: var(--bg-deep);
   border: 1px solid var(--border-soft);
   box-shadow: var(--shadow-card);
-  color: var(--ink-soft);
+  color: var(--ink);
   font-family: var(--font-mono);
-  font-size: 12px;
-  font-weight: 500;
+  font-size: 13px;
+  font-weight: 600;
   text-decoration: none;
   transition:
     border-color 160ms var(--ease-out),
     color 160ms var(--ease-out),
     background-color 160ms var(--ease-out);
-}
-
-.repo-pill-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--accent);
 }
 
 .repo-pill:focus-visible {
@@ -695,6 +752,9 @@ body {
     background: var(--surface-subtle);
     border-color: var(--border);
     color: var(--ink);
+  }
+  .theme-toggle-btn:hover {
+    border-color: var(--border);
   }
 }
 

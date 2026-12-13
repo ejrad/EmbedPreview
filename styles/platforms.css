@@ -712,3 +712,173 @@
   overflow: hidden;
   text-overflow: ellipsis;
 }
+
+/* Dark Mode Previews */
+.preview-grid.is-dark-previews .preview-stage.platform-slack {
+  background: #1a1d21;
+}
+.preview-grid.is-dark-previews .mock-slack-url,
+.preview-grid.is-dark-previews .mock-slack-title {
+  color: #1d9bd1;
+}
+.preview-grid.is-dark-previews .mock-slack-bar {
+  background: #4b4e52;
+}
+.preview-grid.is-dark-previews .mock-slack-site,
+.preview-grid.is-dark-previews .mock-slack-desc {
+  color: #d1d2d3;
+}
+.preview-grid.is-dark-previews .mock-slack-img {
+  border-color: #2c2f33;
+}
+
+.preview-grid.is-dark-previews .preview-stage.platform-twitter {
+  background: #000000;
+}
+.preview-grid.is-dark-previews .mock-x-media,
+.preview-grid.is-dark-previews .mock-x-summary,
+.preview-grid.is-dark-previews .mock-x-summary-thumb {
+  border-color: #2f3336;
+  background: #000000;
+}
+.preview-grid.is-dark-previews .mock-x-title {
+  color: #e7e9ea;
+}
+.preview-grid.is-dark-previews .mock-x-caption,
+.preview-grid.is-dark-previews .mock-x-domain,
+.preview-grid.is-dark-previews .mock-x-desc {
+  color: #71767b;
+}
+
+.preview-grid.is-dark-previews .preview-stage.platform-imessage {
+  background: #000000;
+}
+.preview-grid.is-dark-previews .mock-imessage-card {
+  background: #262629;
+  border-color: rgba(255, 255, 255, 0.08);
+}
+.preview-grid.is-dark-previews .mock-imessage-title {
+  color: #ffffff;
+}
+.preview-grid.is-dark-previews .mock-imessage-domain {
+  color: #98989d;
+}
+
+.preview-grid.is-dark-previews .preview-stage.platform-whatsapp {
+  background: #0b141a;
+}
+.preview-grid.is-dark-previews .mock-wa-bubble {
+  background: #005c4b;
+}
+.preview-grid.is-dark-previews .mock-wa-preview {
+  background: #025144;
+}
+.preview-grid.is-dark-previews .mock-wa-title {
+  color: #e9edef;
+}
+.preview-grid.is-dark-previews .mock-wa-desc,
+.preview-grid.is-dark-previews .mock-wa-domain,
+.preview-grid.is-dark-previews .mock-wa-time {
+  color: #aebac1;
+}
+.preview-grid.is-dark-previews .mock-wa-url {
+  color: #53bdeb;
+}
+
+.preview-grid.is-dark-previews .preview-stage.platform-instagram {
+  background: #000000;
+}
+.preview-grid.is-dark-previews .mock-ig-bubble {
+  border-color: #262626;
+  background: #262626;
+}
+.preview-grid.is-dark-previews .mock-ig-body {
+  background: #262626;
+}
+.preview-grid.is-dark-previews .mock-ig-title {
+  color: #f5f5f5;
+}
+.preview-grid.is-dark-previews .mock-ig-domain {
+  color: #a8a8a8;
+}
+
+.preview-grid.is-dark-previews .preview-stage.platform-linkedin {
+  background: #000000;
+}
+.preview-grid.is-dark-previews .mock-li {
+  background: #1b1f23;
+  border-color: #38434f;
+}
+.preview-grid.is-dark-previews .mock-li-footer {
+  background: #1b1f23;
+}
+.preview-grid.is-dark-previews .mock-li-title {
+  color: rgba(255, 255, 255, 0.9);
+}
+.preview-grid.is-dark-previews .mock-li-domain {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.preview-grid.is-dark-previews .preview-stage.platform-facebook {
+  background: #18191a;
+}
+.preview-grid.is-dark-previews .mock-fb {
+  border-color: #3a3b3c;
+  background: #242526;
+}
+.preview-grid.is-dark-previews .mock-fb-footer {
+  background: #242526;
+  border-top-color: #3a3b3c;
+}
+.preview-grid.is-dark-previews .mock-fb-title {
+  color: #e4e6eb;
+}
+.preview-grid.is-dark-previews .mock-fb-domain,
+.preview-grid.is-dark-previews .mock-fb-desc {
+  color: #b0b3b8;
+}
+
+.preview-grid.is-dark-previews .preview-stage.platform-google {
+  background: #202124;
+}
+.preview-grid.is-dark-previews .mock-google-icon-wrap {
+  background: #303134;
+}
+.preview-grid.is-dark-previews .mock-google-site {
+  color: #dadce0;
+}
+.preview-grid.is-dark-previews .mock-google-crumb,
+.preview-grid.is-dark-previews .mock-google-desc {
+  color: #bdc1c6;
+}
+.preview-grid.is-dark-previews .mock-google-title {
+  color: #8ab4f8;
+}
+
+.preview-grid.is-dark-previews .preview-stage.platform-browser {
+  background: #202124;
+}
+.preview-grid.is-dark-previews .mock-browser {
+  border-color: #3c4043;
+  background: #35363a;
+}
+.preview-grid.is-dark-previews .mock-browser-strip {
+  background: #202124;
+}
+.preview-grid.is-dark-previews .mock-browser-tab {
+  background: #35363a;
+}
+.preview-grid.is-dark-previews .mock-browser-tab-title {
+  color: #e8eaed;
+}
+.preview-grid.is-dark-previews .mock-browser-close {
+  color: #9aa0a6;
+}
+.preview-grid.is-dark-previews .mock-browser-omnibox {
+  background: #35363a;
+  border-top-color: #202124;
+}
+.preview-grid.is-dark-previews .mock-browser-url {
+  background: #202124;
+  color: #e8eaed;
+}
